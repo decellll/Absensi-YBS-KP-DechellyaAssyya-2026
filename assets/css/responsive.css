@@ -1,0 +1,55 @@
+
+/* =========================================
+   RESPONSIVE LAYOUT & SIDEBAR TOGGLE
+   ========================================= */
+
+#wrapper {
+    overflow-x: hidden;
+}
+
+.sidebar {
+    transition: margin 0.3s ease-out;
+}
+
+.main-content {
+    transition: margin 0.3s ease-out;
+}
+
+/* Desktop Behavior (Default) */
+/* Sidebar is visible, Content has margin */
+/* Already defined in main styles */
+
+/* Toggled State on Desktop (Hide Sidebar) */
+#wrapper.toggled .sidebar {
+    margin-left: calc(-1 * var(--sidebar-width));
+}
+
+#wrapper.toggled .main-content {
+    margin-left: 0;
+}
+
+/* Mobile Behavior */
+@media (max-width: 768px) {
+    /* Hide Sidebar by default on mobile */
+    .sidebar {
+        margin-left: calc(-1 * var(--sidebar-width));
+    }
+    
+    /* No margin for content on mobile */
+    .main-content {
+        margin-left: 0;
+    }
+    
+    /* Show Sidebar when toggled on mobile */
+    #wrapper.toggled .sidebar {
+        margin-left: 0;
+        box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+    }
+    
+    /* Add overlay effect or push content */
+    #wrapper.toggled .main-content {
+        margin-left: 0; /* Content stays, sidebar overlaps */
+        opacity: 0.5; /* Dim content */
+        pointer-events: none; /* Prevent clicks on content */
+    }
+}
